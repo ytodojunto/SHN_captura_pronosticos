@@ -1,0 +1,87 @@
+{
+  "capturado_en": "2026-11-30T21:45:25.902817+00:00",
+  "fecha_pronostico": "30 DE NOVIEMBRE DE 2026",
+  "valido_desde": "30/11/2026 15:00",
+  "valido_hasta": "01/12/2026 03:00",
+  "correccion_interior": null,
+  "correccion_exterior": null,
+  "puertos": [
+    {
+      "lugar": "PUERTO LA PLATA",
+      "estado": "BAJAMAR",
+      "hora": "17:00",
+      "altura_m": "0.35",
+      "fecha": "30/11/2026"
+    },
+    {
+      "lugar": "PUERTO LA PLATA",
+      "estado": "PLEAMAR",
+      "hora": "22:30",
+      "altura_m": "1.70",
+      "fecha": "30/11/2026"
+    },
+    {
+      "lugar": "PUERTO LA PLATA",
+      "estado": "BAJAMAR",
+      "hora": "07:00",
+      "altura_m": "0.80",
+      "fecha": "01/12/2026"
+    },
+    {
+      "lugar": "PUERTO DE BUENOS AIRES (Muelle de Pescadores)",
+      "estado": "BAJAMAR",
+      "hora": "19:00",
+      "altura_m": "0.20",
+      "fecha": "30/11/2026"
+    },
+    {
+      "lugar": "PUERTO DE BUENOS AIRES (Muelle de Pescadores)",
+      "estado": "PLEAMAR",
+      "hora": "00:30",
+      "altura_m": "1.80",
+      "fecha": "01/12/2026"
+    },
+    {
+      "lugar": "PUERTO DE BUENOS AIRES (Muelle de Pescadores)",
+      "estado": "BAJAMAR",
+      "hora": "09:00",
+      "altura_m": "0.65",
+      "fecha": "01/12/2026"
+    },
+    {
+      "lugar": "SAN FERNANDO",
+      "estado": "BAJAMAR",
+      "hora": "20:00",
+      "altura_m": "0.20",
+      "fecha": "30/11/2026"
+    },
+    {
+      "lugar": "SAN FERNANDO",
+      "estado": "PLEAMAR",
+      "hora": "01:30",
+      "altura_m": "1.80",
+      "fecha": "01/12/2026"
+    },
+    {
+      "lugar": "SAN FERNANDO",
+      "estado": "BAJAMAR",
+      "hora": "10:00",
+      "altura_m": "0.65",
+      "fecha": "01/12/2026"
+    },
+    {
+      "lugar": "CANAL PUNTA INDIO (Oyarvide - Km 133)",
+      "estado": "PLEAMAR",
+      "hora": "19:30",
+      "altura_m": "1.70",
+      "fecha": "30/11/2026"
+    },
+    {
+      "lugar": "CANAL PUNTA INDIO (Oyarvide - Km 133)",
+      "estado": "BAJAMAR",
+      "hora": "03:00",
+      "altura_m": "0.60",
+      "fecha": "01/12/2026"
+    }
+  ]
+}
