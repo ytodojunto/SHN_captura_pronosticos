@@ -1,0 +1,1693 @@
+
+
+
+
+  <!DOCTYPE html>
+  <html lang="es">
+
+	<head>
+
+			<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>SHN | Servicio de HidrografÃ­a Naval</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="" />
+		<meta name="keywords" content="" />
+		<meta name="author" content="" />
+		<link rel="icon" type="image/png" href="/assets/images/favicon.ico" />
+		
+	  	<!-- Facebook and Twitter integration -->
+		<meta property="og:title" content=""/>
+		<meta property="og:image" content=""/>
+		<meta property="og:url" content=""/>
+		<meta property="og:site_name" content=""/>
+		<meta property="og:description" content=""/>
+		<meta name="twitter:title" content="" />
+		<meta name="twitter:image" content="" />
+		<meta name="twitter:url" content="" />
+		<meta name="twitter:card" content="" />
+
+
+
+       <!-- PONCHO CSS:
+    Recomendamos que descargues o instales 'ar-poncho' en tu proyecto.
+    <link href="{{ '/node_modules/ar-poncho/dist/css/roboto-fontface.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/css/poncho.min.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/css/documentacion.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/icono-arg.css' | prepend: site.baseurl }}" rel="stylesheet">
+    Al solo efecto de esta documentaciÃ³n, usaremos los estilos en lÃ­nea en el proyecto GitHub Poncho
+  -->
+
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/encode-fontface.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/poncho.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/documentacion.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/icono-arg.css" rel="stylesheet">
+
+
+ <!-- FIN PONCHO -->
+
+
+
+
+
+
+		
+           <!-- Bootstrap  -->
+
+
+
+        <link rel="stylesheet" href="/dist/css/bootstrap.css">
+        <link rel="stylesheet" href="/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/dist/css/poncho.css">
+        <link rel="stylesheet" href="/dist/css/argentina.css">
+
+   <!--    <link rel="stylesheet" href="dist/css/PROPIOS.css"> -->
+
+      <!-- font-awesome  -->
+
+  <link rel="stylesheet" href="/dist/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/dist/css/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" href="/dist/css/droid-serif.css">
+  <link rel="stylesheet" href="/dist/css/roboto-fontface.css">
+
+
+      <link rel="stylesheet" href="/dist/css/PROPIOS.css">
+
+
+
+
+
+
+ 
+
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+	<script src="/js/Chart.min.js"></script>
+
+    <style>
+		.bordeinferior {
+			border-bottom: 0px;
+		}
+
+		.jumbotron .jumbotron_bar{
+			background-color: #082b48;
+		}
+
+		.content_format h2{
+			margin-top: 0px;
+		}
+
+		.titulo_grafico {
+			font-size: 1.5rem;
+			margin-bottom: 5px;
+		}
+
+		.modal_tabla_size{
+		   width: 90%;
+		   border: 0px;
+		}
+
+		@media (max-width: 768px) {
+			.modal_tabla_size{
+				width: 95%;
+				border: 0px;
+			}
+			.titulo_grafico {
+				font-size: 0.9rem;
+			}
+		}
+
+		a:link { text-decoration: none; }
+		/* Pilote Norden: turquesa oscurecido para texto sobre blanco (4,7:1);
+		   no rojo, para no confundirlo con una ALERTA. */
+		.text-norden { color: #2a7f7b; }
+
+		/* El CSS del sitio deja .social-share con margin-bottom: 50-70px, lo que
+		   abre un hueco enorme antes de "Ãltima actualizaciÃ³n". Lo ajustamos. */
+		.social-share { margin-bottom: 12px; }
+
+		/* Letra monoespaciada sÃ³lo para los datos de cada tarjeta
+		   (mismo criterio que AlturasMareaEstacion.asp). */
+		:root {
+			--mg-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+		}
+		.mg-num, .mg-hora, .mg-rango { font-family: var(--mg-mono); }
+		/* Tabla horaria completa (modal): fecha y lecturas en monoespaciada;
+		   los encabezados con el nombre de la estaciÃ³n quedan con la letra del sitio. */
+		#aahh tbody td { font-family: var(--mg-mono); }
+
+		/* ===== Barra de estado ===== */
+		.mg-estado {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px 16px;
+			padding: 12px 16px;
+			margin-bottom: 20px;
+			background: #f2f6f9;
+			border: 1px solid #d9e2ea;
+			border-radius: 6px;
+			font-size: 0.95rem;
+		}
+		.mg-estado strong { color: #082b48; }
+		.mg-toggle-tabla { white-space: nowrap; }
+
+		/* ===== Grilla de tarjetas ===== */
+		.mg-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 16px;
+		}
+
+		.mg-card {
+			border: 1px solid #d9e2ea;
+			border-radius: 8px;
+			overflow: hidden;
+			background: #fff;
+			display: flex;
+			flex-direction: column;
+			box-shadow: 0 1px 3px rgba(8, 43, 72, 0.08);
+		}
+
+		.mg-card__head {
+			background: #082b48;
+			color: #fff;
+			padding: 10px 14px;
+			font-weight: 600;
+			font-size: 1.05rem;
+			line-height: 1.25;
+			min-height: 46px;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		/* Marcador (*) / (**) / (***) que vincula la tarjeta con las NOTAS al pie. */
+		.mg-card__head .mg-norden-ast { font-weight: 700; }
+
+		/* Ãcono "ver detalle de la estaciÃ³n" al margen derecho del encabezado. */
+		.mg-card__ext {
+			margin-left: auto;
+			flex: 0 0 auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 28px; height: 28px;
+			border-radius: 4px;
+			color: #fff;
+			opacity: .8;
+			transition: opacity .15s ease, background-color .15s ease;
+		}
+		.mg-card__ext:link, .mg-card__ext:visited { color: #fff; }
+		.mg-card__ext:hover, .mg-card__ext:focus {
+			opacity: 1;
+			color: #fff;
+			background-color: rgba(255, 255, 255, 0.16);
+		}
+		.mg-card__ext svg { width: 16px; height: 16px; display: block; }
+
+		/* Pilote Norden: barra turquesa para reforzar el vÃ­nculo con la
+		   referencia (***) de las NOTAS (correcciÃ³n +0.35 m del SHN). No rojo:
+		   el rojo/naranja queda reservado para ALERTA/AVISO.
+		   Turquesa del sitio (#50B7B2, argentina.css) apenas oscurecido para que
+		   el texto blanco se lea mejor (4:1 en lugar de 2,4:1). */
+		.mg-card__head--norden { background: #2f8c87; }
+
+		.mg-card__body {
+			padding: 14px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			flex: 1;
+		}
+
+		.mg-valor {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+		}
+		.mg-num {
+			font-size: 2.2rem;
+			font-weight: 700;
+			color: #082b48;
+			line-height: 1;
+		}
+		.mg-unidad { font-size: 1rem; color: #5b6b78; }
+		.mg-hora {
+			margin-left: auto;
+			font-size: 0.95rem;
+			font-weight: 700;
+			color: #5b6b78;
+			text-align: right;
+		}
+
+		.mg-chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 3px 8px;
+			border-radius: 12px;
+			font-size: 0.82rem;
+			font-weight: 600;
+			background: #eef2f5;
+			color: #34434f;
+		}
+		.mg-chip--pos  { background: #e8f0fe; color: #1a56c4; }
+		.mg-chip--neg  { background: #fef3e0; color: #b9770e; }
+
+		.mg-spark-wrap {
+			position: relative;
+			height: 90px;
+		}
+
+		.mg-sindatos {
+			color: #8a97a2;
+			font-style: italic;
+			padding: 18px 0;
+			text-align: center;
+		}
+
+		/* ===== Modal de la tabla completa: alto ajustado a la ventana =====
+		   El modal entra entero en la pantalla y sÃ³lo la tabla se desplaza:
+		   ni el modal ni la pÃ¡gina de fondo scrollean. */
+		body.modal-open { overflow: hidden; }
+		#modal_tabla { overflow: hidden; }
+		#modal_tabla .modal-dialog {
+			margin: 20px auto;
+			height: calc(100vh - 40px);
+			height: calc(100dvh - 40px);
+		}
+		#modal_tabla .modal-content {
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+		}
+		#modal_tabla .modal-body {
+			flex: 1 1 auto;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+		}
+		#modal_tabla .modal-footer { flex: 0 0 auto; }
+		@media (max-width: 768px) {
+			#modal_tabla .modal-dialog {
+				margin: 10px auto;
+				height: calc(100vh - 20px);
+				height: calc(100dvh - 20px);
+			}
+		}
+
+		/* ===== Tabla clasica (colapsable) con encabezado fijo ===== */
+		.tabla-scroll {
+			overflow: auto;
+			flex: 1 1 auto;
+			min-height: 0;
+			overscroll-behavior: contain;
+			-webkit-overflow-scrolling: touch;
+			margin-top: 8px;
+		}
+		#aahh {
+			width: 100%;
+			border-collapse: collapse;
+		}
+		#aahh td, #aahh th { text-align: center; }
+		#aahh thead th {
+			position: -webkit-sticky;
+			position: sticky;
+			top: 0;
+			z-index: 3;
+			background-color: #fff;
+			box-shadow: inset 0 -2px 0 #082b48;
+		}
+		/* ===== Refinamientos de visualizacion ===== */
+		.mg-num, .mg-hora, .mg-chip, .mg-rango,
+		#aahh td { font-variant-numeric: tabular-nums; }
+
+		.mg-card { transition: box-shadow .15s ease; }
+		.mg-card:hover { box-shadow: 0 4px 14px rgba(8, 43, 72, 0.14); }
+
+		.mg-num--sd { color: #8a97a2; }
+
+		/* La columna de hora/tendencia/antigÃ¼edad se alinea arriba, con el borde
+		   superior de la altura (en .mg-valor el resto va alineado por baseline). */
+		.mg-hora {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			align-self: flex-start;
+			line-height: 1.1;
+			gap: 3px;
+		}
+		/* Tendencia entre la hora de la lectura y la antigÃ¼edad ("hace x min"):
+		   sÃ³lo texto, sin fondo de chip. */
+		.mg-tend {
+			font-size: 0.78rem;
+			font-weight: 600;
+			color: #34434f;
+			white-space: nowrap;
+		}
+		.mg-hace {
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			font-size: 0.78rem;
+			font-weight: 500;
+			color: #8a97a2;
+		}
+		.mg-dot {
+			width: 8px; height: 8px;
+			border-radius: 50%;
+			background: #27ae60;
+			box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.18);
+		}
+		.mg-dot--medio { background: #e0a100; box-shadow: 0 0 0 2px rgba(224, 161, 0, 0.18); }
+
+		.mg-rango {
+			display: flex;
+			justify-content: space-between;
+			font-size: 0.78rem;
+			color: #8a97a2;
+			margin-top: -4px;
+		}
+
+		.mg-leyenda {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 4px 14px;
+			font-size: 0.82rem;
+			color: #5b6b78;
+		}
+		.mg-sw {
+			display: inline-block;
+			width: 18px; height: 0;
+			border-top: 2.5px solid #1f6fb2;
+			vertical-align: middle;
+			margin-right: 5px;
+		}
+		.mg-sw--astro { border-top: 2px dashed #7a8793; }
+		.mg-sw--ahora { width: 0; height: 12px; border-top: 0; border-left: 2px dashed #082b48; }
+
+		.mg-nd { color: #b0bac3; }
+		/* Tabla horaria: cuarto sin lectura de una estaciÃ³n que funciona. */
+		.mg-sl { color: #7a8793; font-weight: 700; }
+		.mg-nota-tabla { margin: 8px 0 0; font-size: 0.8rem; color: #5b6b78; }
+
+		#aahh tbody tr:hover > td { background-color: #eaf2fa; }
+
+		/* Primera columna (fecha) fija al desplazar horizontalmente la tabla completa */
+		#aahh tbody td:first-child {
+			position: -webkit-sticky;
+			position: sticky;
+			left: 0;
+			z-index: 2;
+			background-color: inherit;
+			text-align: left;
+			white-space: nowrap;
+		}
+		#aahh tbody tr { background-color: #fff; }
+		#aahh.table-striped tbody tr:nth-of-type(odd) { background-color: #f9f9f9; }
+		#aahh thead th:first-child { left: 0; z-index: 4; }
+
+		/* ===== Emisiones de Alerta (GET /emisiones) =====
+		   Una sola seÃ±al por tarjeta y sÃ³lo con emisiÃ³n: un chip. Ni el borde
+		   ni el encabezado cambian de color: el rojo ya identifica a Pilote Norden. */
+
+		.mg-emision {
+			display: inline-block;
+			align-self: flex-start;
+			max-width: 100%;
+			padding: 2px 9px;
+			border: 1px solid;
+			border-radius: 12px;
+			font-size: 0.8rem;
+			font-weight: 700;
+			line-height: 1.35;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			vertical-align: middle;
+		}
+		a.mg-emision:hover, a.mg-emision:focus { text-decoration: underline; }
+		/* Colores de clasesEmision (AlturasMareas web); el texto dice el tipo,
+		   el color nunca es la Ãºnica seÃ±al. */
+		.mg-emision--alerta,
+		a.mg-emision--alerta:link, a.mg-emision--alerta:visited, a.mg-emision--alerta:hover {
+			background: #dc2626; border-color: #fca5a5; color: #fff;
+		}
+		.mg-emision--aviso,
+		a.mg-emision--aviso:link, a.mg-emision--aviso:visited, a.mg-emision--aviso:hover {
+			background: #c2410c; border-color: #fdba74; color: #fff;
+		}
+		.mg-emision--cese,
+		a.mg-emision--cese:link, a.mg-emision--cese:visited, a.mg-emision--cese:hover {
+			background: #e0f2fe; border-color: #7dd3fc; color: #0c4a6e;
+		}
+
+		/* Franja de situaciÃ³n: sÃ³lo con algÃºn aviso o alerta vigente. */
+		.mg-situacion {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px 14px;
+			padding: 10px 16px;
+			margin: -8px 0 20px;
+			background: #fff;
+			border: 1px solid #fdba74;
+			border-left: 4px solid #c2410c;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			color: #34434f;
+		}
+		.mg-situacion--alerta { border-color: #fca5a5; border-left-color: #dc2626; }
+		.mg-situacion__zona { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+		.mg-situacion__zona > a + span { color: #5b6b78; }
+
+		.mg-sw--previsto {
+			width: 9px; height: 9px;
+			border: 0;
+			background: #c2410c;
+			transform: rotate(45deg);
+			margin: 0 7px 0 2px;
+		}
+
+		.th-estacion span {
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			line-height: 1.2;
+			max-width: 150px;
+		}
+    </style>
+
+    </head>
+
+        <body>
+
+            <header>
+
+                <a href="#main" class="skipcontenido">
+  Salta al contenido
+</a>
+
+
+           <nav class="navbar navbar-top navbar-default bordeinferior">
+				
+					<div class="container">
+						
+						
+						<div class="navbar-header">
+                        
+ 
+	                        <a class="navbar-brand" href="/" accesskey="1">
+	                            <img alt="Servicio de Hidrografia Naval" src="/assets/images/Logo_shn_RepArg.svg" height="49">
+	                            <h1 class="sr-only"><small>Servicio de HidrografÃ­a Naval</small></h1>
+	                        </a>
+
+
+	                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-2">
+	                            <span class="sr-only">Toggle navigation</span>
+	                            <span class="icon-bar"></span>
+	                            <span class="icon-bar"></span>
+	                            <span class="icon-bar"></span>
+	                        </button>
+                    	</div>
+							
+						
+						<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2"  >
+						<ul class="nav navbar-nav navbar-right" >
+
+
+							<li class="dropdown" >
+							<a href="#" aria-expanded="false" accesskey="2" class="dropdown-toggle" data-toggle="dropdown"> productos y servicios <span class="caret"></span></a>
+
+								<ul class="dropdown-menu submenu" role="menu">
+
+		                                <div>
+		                                                             
+		                                    <div>
+<UL class="sinbullets">
+
+		                                        <li><a href="http://geoportal.shn.gob.ar/#/geoportal" target="_blank">Geoportal</a></li>
+		                                        <li><a href="/ServiciosNauticos.asp">Servicios NÃ¡uticos</a></li>
+		                                        <li><a href="/ModelosPronosticos.asp">Modelos y PronÃ³sticos</a></li>
+		                                        <li><a href="/Smara/glacio/sglaciologica.asp">Servicios de Hielo</a></li>
+		                                        <li><a href="/Observatorio/Astronomia.asp">AstronomÃ­a</a></li>
+		                                        <li><a href="/Observatorio/LaHora.asp">Hora Oficial y Frecuencia PatrÃ³n</a></li>
+
+</UL>		                                       
+		                                  </div>
+		                              
+		                                </div>
+
+
+		                                
+		                                <div>
+
+
+		                                
+		                                <div>
+
+
+		                                
+
+		                                
+		                            </ul>
+
+					</li>
+
+
+							
+					<li class="">
+					<a href="/Institucional/Institucional.asp" aria-expanded="false" class="" data-toggle="" accesskey="3"> institucional </a>
+
+
+					</li>
+
+
+ 							<li class="">
+							<a href="/ID/ID.asp" aria-expanded="false" class="" data-toggle="" accesskey="4"> I + D </a>
+								
+							</li>
+
+							<li class="">
+							 <a href="/DA/DatosAbiertos.asp" aria-expanded="false" class="" data-toggle="" accesskey="5"> Datos Abiertos </a>
+
+							</li>
+
+
+						
+
+							<li class="">
+							 <a href="/contactos/contactos.asp" aria-expanded="false" class="" data-toggle="" accesskey="6"> Contactos </a>
+
+							</li>
+
+
+						
+
+							<li class="">
+							 <a href="/ventas/ventas.asp" aria-expanded="false" class="" data-toggle="" accesskey="7"> ventas </a>
+
+							</li>
+
+
+
+							<li class="">
+
+							<a class="fa fa-download" accesskey="8" title="Descargas" aria-hidden="true" href="/download/download.asp"></a>
+
+							</li>
+
+
+
+
+							<li class="">
+
+							<a class="fa fa-search" accesskey="9" title="Buscador" aria-hidden="true" href="/buscador/tbuscador.asp"></a>
+
+							</li>
+
+
+
+
+
+
+
+							<li class="">
+
+							<a class="fa fa-instagram" aria-hidden="true" href="https://www.instagram.com/shn_argentina/?utm_medium=copy_link" title="Seguinos en Instagram"></a>
+
+							</li>
+
+
+
+
+
+
+
+							
+						</ul>
+							
+						</div>
+						
+
+					</div>
+
+
+				
+			</nav>
+
+
+
+
+
+    <script src="/dist/js/jquery.js"></script>
+    <script src="/dist/js/bootstrap.min.js"></script>
+
+    <script>
+      $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-toggle="popover"]').popover();
+
+      })
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+            </header>
+
+            <main id="main">
+
+                
+
+				<section class="jumbotron bg-primary" style="background-image: url('/dist/images/TRANSPfondo.jpg');">
+
+                    <div class="jumbotron_bar">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ol class="breadcrumb">
+                                        <li><a href="/">Inicio</a></li>
+                                        <li><a href="/ServiciosNauticos.asp">Servicios NÃ¡uticos</a></li>
+                                        <li class="active"><span>Alturas de Marea</span></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="jumbotron_body">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xs-12 col-md-8 col-md-offset-2 text-center">
+                                    <h1>Alturas de Marea</h1>
+									 
+										<p class="m-0"> <small>Los ceros de los mareÃ³grafos del RÃ­o de la Plata se encuentran referidos al </small> </p>
+										<p class="m-0"> <small> "Plano &Uacute;nico de ReducciÃ³n de Sondajes del RÃ­o de la Plata" del Servicio de HidrografÃ­a Naval.</small></p>
+									
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overlay"> </div>
+                </section>
+
+                <section>
+
+				<article class="container content_format">
+
+                   <div class="">
+
+                        <div class="row">
+                            <div class="section-actions social-share">
+                                <p>Compartir en <br> redes sociales</p>
+                                  <ul class="list-inline">
+    <li><a href="http://www.facebook.com/sharer/sharer.php?u=http://www.hidro.gob.ar/oceanografia/AlturasMareas.asp" title="Compartir en Facebook"><span class="icono-arg-facebook-f-"></span></a></li>
+    <li><a href="https://twitter.com/share" title="Compartir en Twitter"><span class="icono-arg-twitter-pajaro"></span></a></li>
+ 
+  </ul>
+                            </div>
+                        </div>
+
+                        
+
+
+<BR/>
+
+
+
+
+
+	<div class="mg-estado">
+		<strong id="mg_actualizado">cargandoâ¦</strong>
+		<span class="mg-leyenda" aria-hidden="true">
+			<span><i class="mg-sw"></i>Observada</span>
+			<span><i class="mg-sw mg-sw--astro"></i>AstronÃ³mica</span>
+			<span><i class="mg-sw mg-sw--ahora"></i>Ahora</span>
+			<span id="mg_leyenda_previsto" style="display:none;"><i class="mg-sw mg-sw--previsto"></i>Previsto por aviso/alerta</span>
+		</span>
+		<button type="button" id="mg_toggle_tabla" class="btn btn-default btn-sm mg-toggle-tabla">
+			Ver tabla completa
+		</button>
+	</div>
+
+	
+	<div id="mg_situacion" class="mg-situacion" role="status" style="display:none;"></div>
+
+	<div id="mg_grid" class="mg-grid">
+		<p class="mg-sindatos">Cargando datos de los mareÃ³grafosâ¦</p>
+	</div>
+
+<br><br>
+
+ <div class="alert alert-info" role="alert">
+
+	<p class="negrita">NOTAS:</p>
+	<ul>
+	    <li>Los registros de altura de marea son recibidos directamente desde las estaciones mareogrÃ¡ficas y actualizados en la pÃ¡gina web cada 15 minutos. Los datos son sometidos a un control preliminar de consistencia para detectar posibles anomalÃ­as o inconsistencias. La informaciÃ³n aquÃ­ publicada se encuentra sujeta a posteriores procesos de revisiÃ³n y validaciÃ³n.</li>
+		<li>S/D: Sin Datos.</li>
+		<li>F/S: Fuera de Servicio.</li>
+		<li>&#9873; AVISO / ALERTA / CESE: emisiÃ³n mareolÃ³gica vigente en la zona de la estaciÃ³n. Los rombos del grÃ¡fico indican las alturas previstas por la emisiÃ³n. El texto completo estÃ¡ en Avisos, Alertas y Ceses MareolÃ³gicos para el <a href="AACRIOPLA.ASP">RÃ­o de la Plata</a> y para la <a href="AACcostaB.ASP">Costa AtlÃ¡ntica Bonaerense</a>.</li>
+		<li>El valor grande de cada tarjeta es la <strong>Ãºltima altura observada</strong>; la tendencia (sube, baja o estable) es la velocidad de variaciÃ³n del nivel en m/h, estimada con las lecturas de la Ãºltima hora (hasta 3 horas en las estaciones que miden una vez por hora) y teniendo en cuenta la marea astronÃ³mica prevista. Se considera "estable" cuando el nivel varÃ­a menos de 0,02 m/h. No se muestra si no hay lecturas suficientes o si el dato estÃ¡ vencido (S/D).</li>		
+		<li>(*) InformaciÃ³n suministrada  por la Agencia Nacional de Puertos y NavegaciÃ³n (ANPYN).</li>
+		<li>(**)  ATALAYA: Bajo condiciones hidro meteorolÃ³gicas normales, las alturas de Atalaya presentan alturas similares a la Torre Oyarvide conservando el mismo (0) cero y un retardo del orden de (2) dos horas.<br/>              Con respecto al Puerto de Buenos Aires, presenta un anticipo de (4) cuatro horas.</li>
+		
+			<li>(***) PILOTE NORDEN: InformaciÃ³n suministrada por la ComisiÃ³n Administradora del RÃ­o de la Plata (CARP).
+			<span class="text-norden">Para referir las alturas observadas en Pilote Norden al Plano Ãnico de ReducciÃ³n de Sondajes del RÃ­o de la Plata, el Servicio de HidrografÃ­a Naval aplica una correcciÃ³n de +0.35 m a las observaciones publicadas por la ComisiÃ³n Administradora del RÃ­o de la Plata.</span></li>
+		
+	</ul>
+
+ </div>
+
+
+  
+
+                    </div>
+
+          </article>
+
+                </section>
+
+                
+
+
+
+<section class="modulo-contacto">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6">
+          <h2 class="section-title">Contacto</h2>
+          <div>
+            <h3 class="h5">Servicio de HidrografÃ­a Naval</h3>
+
+<ul class="menu nav">
+    <li class="first leaf"> <strong>DirecciÃ³n:</strong> Av. Montes de Oca 2124</li>
+    <li class="first leaf"> <strong>CÃ³digo Postal:</strong> C1270ABV</li>
+    <li class="first leaf"> <strong>TelÃ©fono:</strong> (+54 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067</li>
+    <li class="last leaf"> <strong>Correo electrÃ³nico: </strong>shn@hidro.gov.ar</li>
+</ul>
+<br>
+            <h3 class="h5">Redes sociales del Ã¡rea</h3>
+ <div class="social-btn">
+	<ul>
+
+
+
+
+	<li>
+		<a href="https://twitter.com/SHN_Argentina" target="blank" title="Seguinos en Twitter"><span class="maschico icono-arg-twitter-pajaro" aria-hidden="true"></span></a>
+			
+	</li>
+												
+
+	<li>
+		<a href="/rss/rss.asp" target="blank" title="Seguinos en RSS">	<span class="fa fa-rss" aria-hidden="true"></span></a>
+
+	</li>
+
+
+	<li>
+		<a href="https://instagram.com/shn_argentina?utm_medium=copy_link" target="blank" title="Seguinos en Instagram"><span class="fa fa-instagram" aria-hidden="true"></span></a>
+		</li>
+
+
+
+
+	<li>
+
+		<a href="https://www.youtube.com/channel/UCTWs-jNTBiGlqgfsAOGl8jQ" target="blank" title="Seguinos en YouTube"><span class="fa fa-youtube-square" aria-hidden="true"></span></a>
+
+	</li>
+
+
+															
+												
+	</ul>
+		</div>
+
+          </div>
+      </div>
+      <div class="col-xs-12 col-sm-6">
+        <div>
+ 
+
+
+<iframe class="ccsiframe" title="Mapa con la ubicaciÃ³n del Servicio de HidrografÃ­a Naval" src="/nautica/mapashn_ArgenMap.asp"></iframe>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</section>
+
+ 
+
+            </main>
+
+             <footer class="main-footer">
+
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <span class="text-muted small">Â© Copyright - Todos los Derechos Reservados - Servicio de HidrografÃ­a Naval</span>&nbsp;|&nbsp;
+
+
+<span class="text-muted small"><a href="/sitio/sitio.asp" accesskey="0">Mapa del Sitio</a></span>&nbsp;|&nbsp;<span class="text-muted small"><a href="/accesibilidad/accesibilidad.asp">Accesibilidad Web</a></span>
+
+
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+			<div id="modal_tabla" class="modal fade" tabindex="-1" role="dialog">
+			  <div class="modal-dialog modal_tabla_size">
+				<div class="modal-content">
+				  <div class="modal-body">
+					   <span class="titulo_grafico" style="display:flex; justify-content:center;">
+					   Alturas de Marea
+					   </span>
+					   <span id="aahh_desde_hasta" style="display:flex; justify-content:center;">
+					   </span>
+					   <div class="tabla-scroll">
+						   <table id="aahh" class="table table-striped">
+							   <thead id="aahh_head"></thead>
+							   <tbody id="aahh_body"></tbody>
+						   </table>
+					   </div>
+					   <p class="mg-nota-tabla">
+						   <span class="mg-sl">&middot;</span>: la estaciÃ³n funciona pero no tomÃ³ ninguna lectura en ese cuarto de hora (por ejemplo, Oyarvide mide cada 20 minutos), o la prÃ³xima lectura todavÃ­a no llegÃ³.
+						   <span class="mg-nd">---</span>: sin dato.
+					   </p>
+				  </div>
+				  <div class="modal-footer">
+					<div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+						
+						<a id="mg_descargar_csv" class="btn btn-default" href="#" download
+						   title="Alturas medidas de los Ãºltimos 10 dÃ­as, cada 15 minutos (sin predicciÃ³n)">
+							Descargar CSV (Ãºltimos 10 dÃ­as)
+						</a>
+						<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+					</div>
+				  </div>
+				</div>
+			  </div>
+			</div>
+
+        </body>
+
+		<script>
+
+			// Pilote Norden se resalta en turquesa (encabezado de la tarjeta + columna y
+			// valores en la tabla horaria completa) SÃLO cuando esMayorFechaLimite(now())
+			// es verdadero: es el perÃ­odo en que el SHN aplica la correcciÃ³n de +0.35 m
+			// a las observaciones de la CARP (ver NOTAS (***) al pie).
+
+			const NORDEN_DESTACADO = true;
+
+
+			// Misma fecha lÃ­mite que la funciÃ³n VBScript esMayorFechaLimite(): a partir de
+			// este instante el SHN aplica la correcciÃ³n de +0.35 m a Pilote Norden.
+			const NORDEN_FECHA_LIMITE = new Date(2025, 11, 31, 23, 59, 0);
+
+			// En la tabla horaria completa, un valor de Pilote Norden va en turquesa sÃ³lo si
+			// su fecha/hora es igual o posterior a la fecha lÃ­mite (equivalente JS de
+			// esMayorFechaLimite aplicado al intervalo de cada fila).
+			function nordenValorEnRojo(intervalo) {
+				return NORDEN_DESTACADO && new Date(intervalo).getTime() >= NORDEN_FECHA_LIMITE.getTime();
+			}
+
+			let datos;
+			let fechaHoraGlobal;
+			let tendencias = null;   // data[] de /tendencias: [{estacion, estado, ultima, tendencia}]
+			let emisiones = null;    // data[] de /emisiones: [{estacion, tipo, fenomeno, numero, fechaHora, zona, valores}]
+			let emisionesSincronizadas = true;
+			const sparks = [];
+			let tablaRenderizada = false;
+
+			/* ================= Paleta y plugin "Ahora" ================= */
+			// Paleta Ãºnica para tarjetas, grÃ¡fico del modal y leyenda de la barra de estado.
+			const COLOR = {
+				obs: '#1f6fb2',
+				obsFill: 'rgba(31, 111, 178, 0.10)',
+				astro: '#7a8793',
+				astroFill: 'rgba(122, 135, 147, 0.10)',
+				ahora: 'rgba(8, 43, 72, 0.55)',
+				futuro: 'rgba(8, 43, 72, 0.045)',
+				grilla: 'rgba(8, 43, 72, 0.07)',
+				texto: '#5b6b78'
+			};
+
+			function xAhora(chart, corte) {
+				const s = chart.scales['x-axis-0'];
+				const a = chart.chartArea;
+				if (!s || corte == null) { return null; }
+				const x = s.getPixelForValue(new Date(corte));
+				return (isFinite(x) && x >= a.left && x <= a.right) ? x : null;
+			}
+
+			// Sombrea el tramo posterior a la hora de consulta (sÃ³lo hay predicciÃ³n),
+			// traza la lÃ­nea vertical "Ahora" y marca la Ãºltima lectura observada
+			// (que es siempre el Ãºltimo dataset).
+			function pluginAhora(corte, conEtiqueta) {
+				return {
+					beforeDatasetsDraw: function (chart) {
+						const x = xAhora(chart, corte);
+						if (x === null) { return; }
+						const a = chart.chartArea, c = chart.ctx;
+						c.save();
+						c.fillStyle = COLOR.futuro;
+						c.fillRect(x, a.top, a.right - x, a.bottom - a.top);
+						c.restore();
+					},
+					afterDatasetsDraw: function (chart) {
+						const a = chart.chartArea, c = chart.ctx;
+						const x = xAhora(chart, corte);
+						c.save();
+						if (x !== null) {
+							c.strokeStyle = COLOR.ahora;
+							c.lineWidth = 1;
+							c.setLineDash([3, 3]);
+							c.beginPath();
+							c.moveTo(x, a.top);
+							c.lineTo(x, a.bottom);
+							c.stroke();
+							c.setLineDash([]);
+							if (conEtiqueta) {
+								const izq = x > a.right - 50;
+								c.fillStyle = '#082b48';
+								c.font = '600 11px "Helvetica Neue", Arial, sans-serif';
+								c.textAlign = izq ? 'right' : 'left';
+								c.fillText('Ahora', x + (izq ? -5 : 5), a.top + 12);
+							}
+						}
+						const meta = chart.getDatasetMeta(chart.data.datasets.length - 1);
+						for (let i = meta.data.length - 1; i >= 0; i--) {
+							const m = meta.data[i] && meta.data[i]._model;
+							if (m && !m.skip) {
+								c.beginPath();
+								c.arc(m.x, m.y, conEtiqueta ? 4.5 : 3.5, 0, 2 * Math.PI);
+								c.fillStyle = COLOR.obs;
+								c.fill();
+								c.lineWidth = 2;
+								c.strokeStyle = '#fff';
+								c.stroke();
+								break;
+							}
+						}
+						c.restore();
+					}
+				};
+			}
+
+			/* ================= Helpers de datos ================= */
+
+			// Misma regla que la tabla clÃ¡sica: 0 / null / "" no es lectura vÃ¡lida
+			function alturaValida(a) {
+				return typeof a === 'number' && isFinite(a) && a !== 0;
+			}
+
+			// Serie de una estaciÃ³n, ordenada cronolÃ³gicamente de forma ascendente.
+			// intervalo/t: el cuarto de hora de la fila (ahÃ­ va la predicciÃ³n).
+			// fechaHora/tReal: el instante REAL de la lectura (GET / lo trae en
+			// fechaHora; null sin altura). Puede diferir del cuarto hasta 7:30: una
+			// estaciÃ³n que mide cada 20 min (Oyarvide) trae la lectura de 08:20 en el
+			// cuarto de las 08:15. La altura se ubica siempre en su instante real.
+			function serieEstacion(data, nombre) {
+				return data.map(({intervalo, valores}) => {
+					const m = valores.find(v => v.estacion.nombre === nombre);
+					const altura = m && m.altura != null ? m.altura : null;
+					const fechaHora = altura !== null ? instanteLectura(m, intervalo) : null;
+					return {
+						intervalo,
+						t: new Date(intervalo).getTime(),
+						altura: altura,
+						fechaHora: fechaHora,
+						tReal: fechaHora !== null ? new Date(fechaHora).getTime() : null,
+						prediccion: m && m.prediccion != null ? m.prediccion : null
+					};
+				}).sort((a, b) => a.t - b.t);
+			}
+
+			// Instante real de la lectura de un valor de GET /; sin fechaHora (API
+			// anterior al campo), el cuarto de hora de la fila.
+			function instanteLectura(valor, intervalo) {
+				return (valor && valor.fechaHora) || intervalo;
+			}
+
+			// La Ãºltima lectura de /tendencias, si es mÃ¡s nueva que la Ãºltima de la serie,
+			// se agrega como una lectura mÃ¡s (es real, con su hora original). /tendencias la
+			// toma directo de la fuente; GET / sÃ³lo trae la grilla, que puede no tenerla
+			// todavÃ­a: a las 11:14 la lectura de 11:08 cae en el cuarto de las 11:15, que
+			// es futuro, y GET / anula su altura. Sin esto la "Ãltima observada" no aparecÃ­a
+			// en la tabla ni en el grÃ¡fico. La altura viene redondeada a 2 decimales.
+			function conUltimaLectura(serie, info) {
+				const u = info && info.ultima;
+				if (!u || !alturaValida(u.altura) || !u.fecha_hora) { return serie; }
+				const tReal = new Date(u.fecha_hora).getTime();
+				const ultimaSerie = serie.reduce((m, p) =>
+					(p.tReal !== null && alturaValida(p.altura) && p.tReal > m) ? p.tReal : m, -Infinity);
+				if (!(tReal > ultimaSerie)) { return serie; }
+				const intervalo = u.intervalo || u.fecha_hora;
+				return serie.concat([{
+					intervalo: intervalo,
+					t: new Date(intervalo).getTime(),
+					altura: u.altura,
+					fechaHora: u.fecha_hora,
+					tReal: tReal,
+					prediccion: null
+				}]).sort((a, b) => a.t - b.t || (a.tReal || 0) - (b.tReal || 0));
+			}
+
+			// Entrada de una estaciÃ³n en el JSON de GET /tendencias
+			// ({ fechaHora, data:[{estacion, estado, ultima, tendencia}] }), servido por la
+			// funciÃ³n SQL altura_horaria_web_actualizar_tendencia. Devuelve el objeto completo
+			// de la estaciÃ³n (o null si no hay endpoint o la estaciÃ³n no figura).
+			function infoEstacion(nombre) {
+				if (!Array.isArray(tendencias)) { return null; }
+				return tendencias.find(x =>
+					x && (x.estacion === nombre || (x.estacion && x.estacion.nombre === nombre))) || null;
+			}
+
+			// La direcciÃ³n se indica sÃ³lo con la flecha y el texto, como texto plano
+			// (sin chip), en color neutro y sin variantes por sube/baja.
+			function chipTendenciaHTML(t) {
+				const flechas = { sube: '&#9650;', baja: '&#9660;', estable: '&#9644;' };
+				const dir = t.direccion;
+				const txt = t.etiqueta || (dir === 'estable'
+					? 'estable'
+					: dir + ' ' + Number(t.tasa_m_h).toFixed(2) + ' m/h');
+				return '<span class="mg-tend">' + (flechas[dir] || '') + ' ' + txt + '</span>';
+			}
+
+			// Corta la lÃ­nea cuando faltan mÃ¡s de 90 min entre lecturas reales.
+			const GAP_MAX_MS = 90 * 60 * 1000;
+
+			// Convierte una serie (asc) en puntos {x,y} para Chart.js, tomando SÃLO
+			// lecturas reales e insertando un corte (y:null) cuando el hueco supera
+			// GAP_MAX_MS: un cuarto de hora sin lectura (Oyarvide mide a :00/:20/:40)
+			// no corta la lÃ­nea, y las caÃ­das reales de servicio quedan como
+			// interrupciÃ³n. La altura va en su instante real (tReal) y la
+			// predicciÃ³n en el cuarto de hora (t).
+			function puntosDesdeSerie(serie, campo, corte) {
+				const pts = [];
+				let prevT = null;
+				serie.forEach(p => {
+					const t = campo === 'altura' ? p.tReal : p.t;
+					if (t === null) { return; }
+					if (corte != null && t > corte) { return; }
+					const v = p[campo];
+					if (typeof v !== 'number' || !isFinite(v)) { return; }
+					if (campo === 'altura' && v === 0) { return; }
+					if (prevT !== null && (t - prevT) > GAP_MAX_MS) {
+						pts.push({ x: new Date(prevT + 1000), y: null });
+					}
+					pts.push({ x: new Date(t), y: v });
+					prevT = t;
+				});
+				return pts;
+			}
+
+			function formatFecha(value) {
+				const fecha = new Date(value);
+				const formato = new Intl.DateTimeFormat('es-AR', {
+					day: '2-digit', month: '2-digit', year: 'numeric',
+					hour: '2-digit', minute: '2-digit', hour12: false
+				});
+				return formato.format(fecha).replace(',', ' ');
+			}
+
+			// Altura en metros con 2 decimales, redondeada IGUAL que la API (mitad hacia
+			// afuera, MidpointRounding.AwayFromZero). toFixed(2) redondea sobre el binario:
+			// 1.305 es 1.30499999â¦ y daba "1.30" en la tabla mientras /tendencias (la
+			// "Ãltima observada") traÃ­a 1.31 para la misma lectura.
+			function metros2(v) {
+				const signo = v < 0 ? -1 : 1;
+				return (signo * Math.round(Math.abs(v) * 100 + 1e-7) / 100).toFixed(2);
+			}
+
+			function formatHHmm(value) {
+				return new Intl.DateTimeFormat('es-AR', {
+					hour: '2-digit', minute: '2-digit', hour12: false
+				}).format(new Date(value));
+			}
+
+			function formatHora(value) {
+				const fecha = new Date(value);
+				return new Intl.DateTimeFormat('es-AR', {
+					day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+				}).format(fecha).replace(',', ' ');
+			}
+
+			// AntigÃ¼edad de una lectura en texto corto: "45 min", "5 h 30 min", "2 d".
+			function formatAntiguedad(min) {
+				min = Math.round(min);
+				if (min < 60) { return min + ' min'; }
+				const horas = Math.floor(min / 60);
+				if (horas < 24) {
+					const resto = min % 60;
+					return resto ? (horas + ' h ' + resto + ' min') : (horas + ' h');
+				}
+				return Math.floor(horas / 24) + ' d';
+			}
+
+			// Minutos entre dos instantes contando cambios de minuto de reloj (sin segundos),
+			// para que coincida con la resta de las horas HH:mm que se muestran en pantalla:
+			// lectura 05:24 y actualizaciÃ³n 05:32 => 8 min.
+			function minutosReloj(desde, hasta) {
+				return Math.floor(new Date(hasta).getTime() / 60000) - Math.floor(new Date(desde).getTime() / 60000);
+			}
+
+			function escapeHTML(s) {
+				return String(s).replace(/[&<>"']/g, c =>
+					({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+			}
+
+			/* ================= Emisiones de Alerta (GET /emisiones) ================= */
+			// PÃ¡gina pÃºblica con el texto completo de la emisiÃ³n, segÃºn su zona (mismo
+			// criterio que enlace() de /js/avisos.alertas.js: sin acentos ni mayÃºsculas).
+			function urlAvisos(em) {
+				const zona = String(em.zona || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+				return zona.indexOf('costa atlantica') >= 0 ? 'AACcostaB.ASP' : 'AACRIOPLA.ASP';
+			}
+			const COLOR_EMISION = { alerta: '#dc2626', aviso: '#c2410c' };
+			const SEVERIDAD_EMISION = { alerta: 2, aviso: 1 };
+
+			// 'alerta' | 'aviso' | 'cese', o null.
+			function tipoEmision(em) {
+				const t = em && String(em.tipo || '').toLowerCase();
+				return (t === 'alerta' || t === 'aviso' || t === 'cese') ? t : null;
+			}
+
+			function emisionEstacion(nombre) {
+				if (!Array.isArray(emisiones)) { return null; }
+				return emisiones.find(e => e && e.estacion === nombre && tipoEmision(e)) || null;
+			}
+
+			// "ALERTA Crecida NÂ° 3"
+			function textoEmision(em) {
+				return String(em.tipo).toUpperCase() + ' ' + em.fenomeno + ' NÂ° ' + em.numero;
+			}
+
+			function detalleEmision(em) {
+				return em.zona + ' Â· ' + (tipoEmision(em) === 'cese' ? 'cese emitido ' : 'vigente desde ') + formatHora(em.fechaHora);
+			}
+
+			// Chip de la tarjeta y de la franja: enlace a la pÃ¡gina de avisos de su zona;
+			// la zona y la hora van en el title.
+			function chipEmisionHTML(em) {
+				return '<a class="mg-emision mg-emision--' + tipoEmision(em) + '" href="' + urlAvisos(em) + '"' +
+					' title="' + escapeHTML(detalleEmision(em) + ' â ver el texto completo') + '">' +
+					'&#9873; ' + escapeHTML(textoEmision(em)) + '</a>';
+			}
+
+			// Alturas que informa un aviso o una alerta para el puerto de la estaciÃ³n,
+			// listas para el grÃ¡fico (misma lÃ³gica que marcasValores de AlturasMareas
+			// web, sin indicadores de borde): con hora dentro de [desde, hasta] van como
+			// rombos; sin hora, como una lÃ­nea horizontal. Un cese no grafica nada.
+			function marcasEmision(em, desde, hasta) {
+				const marcas = { enEje: [], sinHora: [] };
+				if (!SEVERIDAD_EMISION[tipoEmision(em)]) { return marcas; }
+				(em.valores || []).forEach(v => {
+					if (typeof v.altura !== 'number' || !isFinite(v.altura)) { return; }
+					if (!v.fechaHora) { marcas.sinHora.push(v.altura); return; }
+					const t = new Date(v.fechaHora).getTime();
+					if (t >= desde && t <= hasta) { marcas.enEje.push({ x: new Date(t), y: v.altura }); }
+				});
+				return marcas;
+			}
+
+			// Datasets de Chart.js con las marcas de la emisiÃ³n (van antes de la
+			// observada: pluginAhora marca la Ãºltima lectura del Ãºltimo dataset). Al
+			// ser datasets, sus alturas entran en el rango Y del grÃ¡fico.
+			function datasetsEmision(em, desde, hasta, radio) {
+				const marcas = marcasEmision(em, desde, hasta);
+				const color = COLOR_EMISION[tipoEmision(em)];
+				const ds = marcas.sinHora.map(altura => ({
+					label: 'Previsto',
+					data: [{ x: new Date(desde), y: altura }, { x: new Date(hasta), y: altura }],
+					borderColor: color,
+					borderWidth: 1,
+					borderDash: [2, 2],
+					pointRadius: 0,
+					pointHitRadius: 0,
+					fill: false
+				}));
+				if (marcas.enEje.length) {
+					ds.push({
+						label: 'Previsto',
+						data: marcas.enEje,
+						showLine: false,
+						fill: false,
+						pointStyle: 'rectRot',
+						pointRadius: radio,
+						pointHoverRadius: radio + 1,
+						pointBackgroundColor: color,
+						pointBorderColor: '#fff',
+						pointBorderWidth: 1
+					});
+				}
+				return ds;
+			}
+
+			// Franja arriba de la grilla: sÃ³lo con algÃºn aviso o alerta (un cese solo
+			// no alcanza). Una entrada por zona, la mÃ¡s severa primero.
+			function renderSituacion() {
+				const $s = $('#mg_situacion');
+				const porZona = new Map();
+				(emisiones || []).forEach(em => {
+					const sev = SEVERIDAD_EMISION[tipoEmision(em)];
+					if (!sev) { return; }
+					const actual = porZona.get(em.zona);
+					if (!actual || sev > SEVERIDAD_EMISION[tipoEmision(actual)]) { porZona.set(em.zona, em); }
+				});
+				const zonas = Array.from(porZona.values())
+					.sort((a, b) => SEVERIDAD_EMISION[tipoEmision(b)] - SEVERIDAD_EMISION[tipoEmision(a)]);
+
+				$('#mg_leyenda_previsto').toggle((emisiones || []).some(em =>
+					SEVERIDAD_EMISION[tipoEmision(em)] && (em.valores || []).length > 0));
+
+				// Sin confirmaciÃ³n de Alerta (503, error o sincronizado=false) emisiones
+				// es null: no hay zonas y la franja queda oculta, sin ningÃºn mensaje.
+				if (zonas.length === 0) { $s.hide().empty(); return; }
+
+				$s.toggleClass('mg-situacion--alerta', zonas.some(em => tipoEmision(em) === 'alerta'));
+				$s.html(
+					zonas.map(em =>
+						'<span class="mg-situacion__zona">' +
+							chipEmisionHTML(em) +
+							'<span>' + escapeHTML(em.zona) + ' Â· desde ' + formatHora(em.fechaHora) + '</span>' +
+						'</span>').join('')
+				).show();
+			}
+
+			// Ãcono "external link" (trazo, hereda el color del texto): abre el detalle de la estaciÃ³n.
+			const ICONO_EXTERNAL_LINK =
+				'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
+					' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+					'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>' +
+					'<polyline points="15 3 21 3 21 9"/>' +
+					'<line x1="10" y1="14" x2="21" y2="3"/>' +
+				'</svg>';
+
+			/* ================= Tarjetas ================= */
+			function renderTarjetas(data, fechaHora, animar) {
+				const $grid = $("#mg_grid");
+				// En cada refresco se recrean las tarjetas: liberar los sparklines anteriores.
+				sparks.forEach(c => c.destroy());
+				sparks.length = 0;
+				$grid.empty();
+
+				if (!Array.isArray(data) || data.length === 0) {
+					$grid.html('<p class="mg-sindatos">No hay datos disponibles.</p>');
+					return;
+				}
+
+				const corte = new Date(fechaHora).getTime();
+				// La antigÃ¼edad se mide contra la hora que muestra "Ãltima actualizaciÃ³n".
+				const ahora = ultimaConsulta || new Date();
+				const estaciones = data[0].valores.map(v => v.estacion.nombre);
+				// CÃ³digo pÃºblico de cada estaciÃ³n (GET / lo trae en estacion.codigo).
+				const codigos = {};
+				data[0].valores.forEach(v => { codigos[v.estacion.nombre] = v.estacion.codigo || ''; });
+
+				// A partir de 1 h 15 min de antiguedad el dato se considera vencido:
+				// la tarjeta muestra "S/D" y oculta el valor, la fecha/hora y la antiguedad.
+				const UMBRAL_SD_MIN = 75;
+
+				estaciones.forEach((nombre, idx) => {
+					const info = infoEstacion(nombre);
+					const em = emisionEstacion(nombre);
+					const chipEm = em ? chipEmisionHTML(em) : '';
+					const serie = conUltimaLectura(serieEstacion(data, nombre), info);
+					// lecturas observadas: hasta la hora de consulta (instante real) y con altura vÃ¡lida
+					const observadas = serie.filter(p => p.tReal !== null && p.tReal <= corte && alturaValida(p.altura));
+
+					// Valor de la tarjeta: Ãºltima lectura de /tendencias si la trae y es vÃ¡lida;
+					// si no (estaciÃ³n sin_datos o endpoint caÃ­do), la Ãºltima observaciÃ³n del feed.
+					let ultAltura = null, ultIntervalo = null, antiguedadMin = null;
+					if (info && info.ultima && alturaValida(info.ultima.altura)) {
+						ultAltura = info.ultima.altura;
+						// Hora real de la lectura (la misma que muestra el tablero); el
+						// intervalo es el bucket de 15' y puede quedar adelantado.
+						ultIntervalo = info.ultima.fecha_hora || info.ultima.intervalo;
+					} else if (observadas.length > 0) {
+						const ult = observadas[observadas.length - 1];
+						ultAltura = ult.altura;
+						ultIntervalo = ult.fechaHora;
+					}
+					if (ultIntervalo != null) {
+						antiguedadMin = minutosReloj(ultIntervalo, ahora);
+					}
+
+					// Dato vencido: mas viejo que UMBRAL_SD_MIN respecto de la hora de consulta.
+					const datoVencido = antiguedadMin != null && antiguedadMin > UMBRAL_SD_MIN;
+
+					let cuerpo;
+					if (ultAltura === null) {
+						// La emisiÃ³n no depende de la lectura: se muestra igual.
+						cuerpo = chipEm + '<div class="mg-sindatos">S/D â Sin Datos</div>';
+					} else {
+						// Tendencia: sÃ³lo desde el servicio /tendencias y sÃ³lo si el dato estÃ¡ vigente
+						// (con "S/D" no se muestra tendencia). Va entre la hora de la lectura y
+						// el "hace x min".
+						const tendencia = (!datoVencido && info && info.tendencia && info.tendencia.direccion)
+							? chipTendenciaHTML(info.tendencia) : '';
+
+						// Frescura de la lectura: verde hasta 30 min, Ã¡mbar hasta el umbral S/D.
+						const clsDot = antiguedadMin > 30 ? ' mg-dot--medio' : '';
+
+						// Rango observado en el perÃ­odo graficado (debajo del sparkline).
+						let rango = '';
+						if (observadas.length > 1) {
+							const alts = observadas.map(p => p.altura);
+							rango = '<div class="mg-rango">' +
+								'<span>MÃ­n ' + metros2(Math.min.apply(null, alts)) + ' m</span>' +
+								'<span>MÃ¡x ' + metros2(Math.max.apply(null, alts)) + ' m</span>' +
+							'</div>';
+						}
+
+						// Dato vencido: se conserva el estilo de la tarjeta (y el grÃ¡fico con
+						// valores + predicciÃ³n), pero el nÃºmero se reemplaza por "S/D" y se
+						// oculta la fecha/hora de la Ãºltima lectura.
+						cuerpo =
+							'<div class="mg-valor">' +
+								'<span class="mg-num' + (datoVencido ? ' mg-num--sd' : '') + '">' +
+									(datoVencido ? 'S/D' : metros2(ultAltura)) + '</span>' +
+								(datoVencido ? '' :
+									'<span class="mg-unidad">m</span>' +
+									'<span class="mg-hora">' +
+										'<span>' + formatHora(ultIntervalo) + '</span>' +
+										tendencia +
+										'<span class="mg-hace"><i class="mg-dot' + clsDot + '"></i>hace ' +
+											formatAntiguedad(Math.max(0, antiguedadMin)) + '</span>' +
+									'</span>') +
+							'</div>' +
+							chipEm +
+							'<div class="mg-spark-wrap"><canvas id="mg_spark_' + idx + '"></canvas></div>' +
+							rango;
+					}
+
+					// Marcadores que vinculan cada tarjeta con las NOTAS al pie:
+					//  (*)   Oyarvide                 -> datos de la ANPYN
+					//  (**)  Atalaya                  -> nota sobre retardo/anticipo
+					//  (***) Pilote Norden            -> datos de la CARP + correcciÃ³n SHN
+					const esNorden = /norden/i.test(nombre);
+					let marca = '';
+					if (esNorden) { marca = '(***)'; }
+					else if (/oyarvide/i.test(nombre)) { marca = '(*)'; }
+					else if (/atalaya/i.test(nombre)) { marca = '(**)'; }
+
+					const clsHead = 'mg-card__head' + (esNorden && NORDEN_DESTACADO ? ' mg-card__head--norden' : '');
+					const marcaNota = marca ? ' <span class="mg-norden-ast">' + marca + '</span>' : '';
+
+					// Ãcono al margen derecho del encabezado: abre en la misma pestaÃ±a la
+					// pÃ¡gina de la estaciÃ³n (valores a la izquierda, grÃ¡fico a la derecha);
+					// se vuelve con "â¹ Todas las estaciones" o con el botÃ³n AtrÃ¡s.
+					// Por cÃ³digo (GET /estaciones/{codigo}/alturas); el nombre sigue para el
+					// tÃ­tulo y el breadcrumb que arma el ASP del lado servidor.
+					const urlEstacion = 'AlturasMareaEstacion.asp?' +
+						(codigos[nombre] ? 'codigo=' + encodeURIComponent(codigos[nombre]) + '&' : '') +
+						'estacion=' + encodeURIComponent(nombre);
+					const linkEstacion =
+						'<a class="mg-card__ext" href="' + urlEstacion + '"' +
+							' title="Ver grÃ¡fico y valores de la estaciÃ³n"' +
+							' aria-label="Ver grÃ¡fico y valores de ' + escapeHTML(nombre) + '">' +
+							ICONO_EXTERNAL_LINK +
+						'</a>';
+
+					const $card = $(
+						'<div class="mg-card">' +
+							'<div class="' + clsHead + '"><span>' + nombre + marcaNota + '</span>' + linkEstacion + '</div>' +
+							'<div class="mg-card__body">' + cuerpo + '</div>' +
+						'</div>'
+					);
+					$grid.append($card);
+
+					if (observadas.length > 0) {
+						dibujarSpark(idx, serie, corte, animar, em);
+					}
+				});
+			}
+
+			function dibujarSpark(idx, serie, corte, animar, em) {
+				const ctx = document.getElementById('mg_spark_' + idx);
+				if (!ctx) { return; }
+
+				const obs = puntosDesdeSerie(serie, 'altura', corte);
+				const astro = puntosDesdeSerie(serie, 'prediccion', null);
+
+				const datasets = [];
+				if (astro.length) {
+					datasets.push({
+						data: astro,
+						borderColor: COLOR.astro,
+						borderWidth: 1.25,
+						borderDash: [4, 3],
+						pointRadius: 0,
+						fill: false,
+						spanGaps: false
+					});
+				}
+				// Alturas previstas por el aviso/alerta, en la ventana de la serie.
+				if (em && serie.length > 1) {
+					datasets.push.apply(datasets, datasetsEmision(em, serie[0].t, serie[serie.length - 1].t, 5));
+				}
+				datasets.push({
+					data: obs,
+					borderColor: COLOR.obs,
+					backgroundColor: COLOR.obsFill,
+					borderWidth: 2,
+					pointRadius: 0,
+					fill: 'start',
+					spanGaps: false
+				});
+
+				sparks.push(new Chart(ctx, {
+					type: 'line',
+					data: { datasets: datasets },
+					plugins: [pluginAhora(corte, false)],
+					options: {
+						// SÃ³lo se anima en la primera carga; en los refrescos del polling
+						// el grÃ¡fico se dibuja directamente, sin animaciÃ³n.
+						animation: { duration: animar ? 1000 : 0 },
+						layout: { padding: { top: 6, right: 6, bottom: 2, left: 2 } },
+						responsive: true,
+						maintainAspectRatio: false,
+						legend: { display: false },
+						tooltips: { enabled: false },
+						hover: { mode: null },
+						elements: { line: { tension: 0.3 } },
+						scales: {
+							xAxes: [{ type: 'time', display: false }],
+							yAxes: [{ display: false, ticks: { beginAtZero: false } }]
+						}
+					}
+				}));
+			}
+
+			/* ================= Tabla clasica (bajo demanda) ================= */
+			function encabezado(data) {
+				let head = '<tr><th> </th>';
+				if (Array.isArray(data) && data.length > 0) {
+					data[0].valores.forEach(({estacion}) => {
+						const thCls = (NORDEN_DESTACADO && /norden/i.test(estacion.nombre)) ? ' class="text-norden"' : '';
+						head += '<th style="vertical-align: top;"' + thCls + '>' +
+									'<div class="th-estacion" style="display:flex; flex-direction:column; justify-content:flex-start; align-items:center;">' +
+										'<span>' + estacion.nombre + '</span>' +
+									'</div>' +
+								'</th>';
+					});
+				}
+				head += '</tr>';
+				return head;
+			}
+
+			function valoresTabla(data, fechaHora) {
+				if (!Array.isArray(data) || data.length === 0) { return ''; }
+				let body = '';
+				const corte = new Date(fechaHora);
+				// De mÃ¡s nuevo a mÃ¡s viejo (orden de GET /): la fila vecina anterior es
+				// mÃ¡s nueva y la siguiente, mÃ¡s vieja.
+				const filas = data.filter(x => new Date(x.intervalo) <= corte);
+				filas.forEach(({intervalo, valores}, idx) => {
+					if (idx === 0 && !valores.some(({altura}) => altura)) { return; }
+					body += crearFila(intervalo, valores, filas[idx - 1], filas[idx + 1], corte.getTime());
+				});
+				return body;
+			}
+
+			// Hueco mÃ¡ximo entre las lecturas vecinas para considerar que la estaciÃ³n
+			// funciona y que en este cuarto de hora, simplemente, no midiÃ³ (Oyarvide:
+			// 08:20 y 08:40, 20 min, alrededor del cuarto de las 08:30). Una estaciÃ³n
+			// de 15 min a la que le falta una lectura deja 30 min: eso sÃ­ es "sin dato".
+			const HUECO_SIN_LECTURA_MS = 30 * 60 * 1000;
+
+			// Lectura de la estaciÃ³n en una fila de la tabla (null si no tiene).
+			function lecturaEnFila(fila, estacionId) {
+				if (!fila) { return null; }
+				const v = fila.valores.find(x => x.estacion && x.estacion.id === estacionId);
+				return v && v.altura ? v : null;
+			}
+
+			// Por quÃ© un cuarto de hora no tiene lectura de la estaciÃ³n, si la estaciÃ³n
+			// funciona (no se completa con ningÃºn valor: sÃ³lo se rotula distinto):
+			// - 'entre': hay lecturas en las dos filas vecinas a menos de 30 min entre sÃ­;
+			//   el cuarto quedÃ³ vacÃ­o por su frecuencia (Oyarvide: 10:20 y 10:40
+			//   alrededor del cuarto de las 10:30).
+			// - 'pendiente': es el cuarto mÃ¡s reciente de la estaciÃ³n (ninguna fila mÃ¡s
+			//   nueva tiene lectura) y su Ãºltima lectura es de hace menos de 30 min: la
+			//   prÃ³xima todavÃ­a no llegÃ³ (a las 10:39, la de 10:40 de Oyarvide).
+			// Si no, null: sin dato.
+			function motivoSinLectura(nueva, vieja, estacionId, corte) {
+				const a = lecturaEnFila(nueva, estacionId);
+				const b = lecturaEnFila(vieja, estacionId);
+				if (!b) { return null; }
+				const tb = new Date(instanteLectura(b, vieja.intervalo)).getTime();
+				if (a) {
+					const ta = new Date(instanteLectura(a, nueva.intervalo)).getTime();
+					return (ta - tb) < HUECO_SIN_LECTURA_MS ? 'entre' : null;
+				}
+				return (!nueva && corte - tb < HUECO_SIN_LECTURA_MS)
+					? { pendiente: formatHHmm(instanteLectura(b, vieja.intervalo)) } : null;
+			}
+
+			function crearFila(intervalo, valores, filaNueva, filaVieja, corte) {
+				let tr = '<tr>';
+				tr += '<td style="font-size: 0.95rem">' + formatFecha(intervalo) + '</td>';
+				const nordenRojo = nordenValorEnRojo(intervalo);
+				valores.forEach((valor) => {
+					const {altura, estacion} = valor;
+					let motivo = null;
+					const tdCls = (nordenRojo && estacion && /norden/i.test(estacion.nombre)) ? ' class="text-norden"' : '';
+					let celda;
+					if (altura) {
+						celda = metros2(altura);
+					} else if (estacion && (motivo = motivoSinLectura(filaNueva, filaVieja, estacion.id, corte))) {
+						const titulo = motivo === 'entre'
+							? 'La estaciÃ³n no tomÃ³ ninguna lectura en este cuarto de hora (mide a otros minutos)'
+							: 'TodavÃ­a no llegÃ³ la prÃ³xima lectura (la Ãºltima es de las ' + motivo.pendiente + ')';
+						celda = '<span class="mg-sl" title="' + titulo + '">&middot;</span>';
+					} else {
+						celda = '<span class="mg-nd">---</span>';
+					}
+					tr += '<td' + tdCls + '>' + celda + '</td>';
+				});
+				tr += '</tr>';
+				return tr;
+			}
+
+			function renderTabla() {
+				if (tablaRenderizada || !datos) { return; }
+				$("#aahh_head").html(encabezado(datos));
+				$("#aahh_body").html(valoresTabla(datos, fechaHoraGlobal));
+				tablaRenderizada = true;
+			}
+
+			$("#mg_toggle_tabla").on("click", function () {
+				renderTabla();
+				$("#modal_tabla").modal('show');
+			});
+
+			/* ================= Carga ================= */
+			// Intervalo de refresco automÃ¡tico (polling) de los feeds.
+			const REFRESCO_MS = 5 * 60 * 1000;
+			let cargando = false;
+			let ultimaConsulta = null;
+			let yaRenderizado = false;
+
+			
+			const API_ALTURAS = 'https://api.shn.gob.ar/altura-mareas';
+
+			// BotÃ³n del modal: navegaciÃ³n comÃºn (no fetch), la API responde con
+			// Content-Disposition: attachment y el navegador lo guarda como archivo.
+			$("#mg_descargar_csv").attr("href", API_ALTURAS + '/alturas_medidas');
+
+			function cargar() {
+				if (cargando) { return; }
+				cargando = true;
+
+				// Feed principal (obligatorio): serie completa para tarjetas, spark y modales.
+				const pMain = fetch(API_ALTURAS + '/', { cache: 'no-store' })
+					.then(res => {
+						if (!res.ok) { throw new Error('HTTP error ' + res.status); }
+						return res.json();
+					});
+
+				// Tendencias (opcional): objeto { fechaHora, data:[{estacion, estado, ultima, tendencia}] }.
+				// Si el endpoint no estÃ¡ o falla, las tarjetas se muestran sin chips.
+				const pTend = fetch(API_ALTURAS + '/tendencias', { cache: 'no-store' })
+					.then(res => res.ok ? res.json() : null)
+					.catch(() => null);
+
+				// Emisiones de Alerta (opcional): { sincronizado, data:[...] }. Si el
+				// endpoint no estÃ¡ o falla, las tarjetas se muestran como siempre.
+				const pEmis = fetch(API_ALTURAS + '/emisiones', { cache: 'no-store' })
+					.then(res => res.ok ? res.json() : null)
+					.catch(() => null);
+
+				Promise.all([pMain, pTend, pEmis])
+					.then(([res, tsel, emis]) => {
+						datos = res.data;
+						fechaHoraGlobal = res.fechaHora;
+						const lista = tsel && Array.isArray(tsel.data) ? tsel.data : null;
+						tendencias = (lista && lista.length) ? lista : null;
+						// GET /emisiones consulta a Alerta en cada request; si no pudo (503,
+						// error de red) o no estÃ¡ sincronizado, no se muestra ninguna emisiÃ³n.
+						emisionesSincronizadas = !!emis && emis.sincronizado !== false;
+						emisiones = emisionesSincronizadas && Array.isArray(emis.data) ? emis.data : null;
+						renderSituacion();
+						// Hora de la Ãºltima consulta exitosa (cambia en cada refresco) y, aparte,
+						// la fecha de los datos que informa el servicio (cambia solo con datos nuevos).
+						ultimaConsulta = new Date();
+						$("#mg_actualizado").text(formatFecha(ultimaConsulta) );
+						// AnimaciÃ³n sÃ³lo en la primera carga (todavÃ­a no habÃ­a datos mostrados).
+						renderTarjetas(res.data, res.fechaHora, !yaRenderizado);
+						yaRenderizado = true;
+
+						// La tabla completa se regenera con los datos nuevos: de inmediato si
+						// estÃ¡ abierta, o la prÃ³xima vez que se abra.
+						tablaRenderizada = false;
+						if ($("#modal_tabla").hasClass('in')) { renderTabla(); }
+					})
+					.catch(err => {
+						console.error(err);
+						if (datos) {
+							// FallÃ³ un refresco: se conservan las alturas ya mostradas, pero
+							// no las emisiones, que ya no se pueden confirmar.
+							emisiones = null;
+							emisionesSincronizadas = false;
+							renderSituacion();
+							renderTarjetas(datos, fechaHoraGlobal, false);
+							$("#mg_actualizado").text(formatFecha(ultimaConsulta) + ' (datos al ' + formatFecha(fechaHoraGlobal) + ' â sin conexiÃ³n, reintentando)');
+						} else {
+							$("#mg_grid").html('<p class="mg-sindatos">No se pudieron cargar los datos.</p>');
+							$("#mg_actualizado").text('sin conexiÃ³n');
+						}
+					})
+					.finally(() => { cargando = false; });
+			}
+
+			$(document).ready(function () {
+				cargar();
+				setInterval(cargar, REFRESCO_MS);
+			});
+		</script>
+
+        </html>
