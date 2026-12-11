@@ -1,0 +1,629 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+
+    		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>SHN | Servicio de Hidrografía Naval</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="" />
+		<meta name="keywords" content="" />
+		<meta name="author" content="" />
+		<link rel="icon" type="image/png" href="/assets/images/favicon.ico" />
+		
+	  	<!-- Facebook and Twitter integration -->
+		<meta property="og:title" content=""/>
+		<meta property="og:image" content=""/>
+		<meta property="og:url" content=""/>
+		<meta property="og:site_name" content=""/>
+		<meta property="og:description" content=""/>
+		<meta name="twitter:title" content="" />
+		<meta name="twitter:image" content="" />
+		<meta name="twitter:url" content="" />
+		<meta name="twitter:card" content="" />
+
+
+
+       <!-- PONCHO CSS:
+    Recomendamos que descargues o instales 'ar-poncho' en tu proyecto.
+    <link href="{{ '/node_modules/ar-poncho/dist/css/roboto-fontface.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/css/poncho.min.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/css/documentacion.css' | prepend: site.baseurl }}" rel="stylesheet">
+    <link href="{{ '/node_modules/ar-poncho/dist/icono-arg.css' | prepend: site.baseurl }}" rel="stylesheet">
+    Al solo efecto de esta documentación, usaremos los estilos en línea en el proyecto GitHub Poncho
+  -->
+
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/encode-fontface.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/poncho.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/documentacion.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/argob/poncho@master/dist/css/icono-arg.css" rel="stylesheet">
+
+
+ <!-- FIN PONCHO -->
+
+
+
+
+
+
+		
+           <!-- Bootstrap  -->
+
+
+
+        <link rel="stylesheet" href="/dist/css/bootstrap.css">
+        <link rel="stylesheet" href="/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/dist/css/poncho.css">
+        <link rel="stylesheet" href="/dist/css/argentina.css">
+
+   <!--    <link rel="stylesheet" href="dist/css/PROPIOS.css"> -->
+
+      <!-- font-awesome  -->
+
+  <link rel="stylesheet" href="/dist/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/dist/css/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" href="/dist/css/droid-serif.css">
+  <link rel="stylesheet" href="/dist/css/roboto-fontface.css">
+
+
+      <link rel="stylesheet" href="/dist/css/PROPIOS.css">
+
+
+
+
+
+
+ 
+
+
+    <style>
+
+    .mayusculas{ text-transform: uppercase; }
+
+    .bordeinferior{ border-bottom: 0px; }
+
+    .jumbotron .jumbotron_bar{ background-color: #082b48; }
+
+    .pm-rectificativo{ font-weight: bold; color: #c9302c; }
+
+    /* Para imprimir */
+    @media print{
+      .noimprimir{ display: none !important; }
+      body{ font-size: smaller; }
+      .table > tbody > tr > td{ padding: 1px; }
+      table{ width: 77%; }
+    }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <header>
+
+      <a href="#main" class="skipcontenido">
+  Salta al contenido
+</a>
+
+
+           <nav class="navbar navbar-top navbar-default bordeinferior">
+				
+					<div class="container">
+						
+						
+						<div class="navbar-header">
+                        
+ 
+	                        <a class="navbar-brand" href="/" accesskey="1">
+	                            <img alt="Servicio de Hidrografia Naval" src="/assets/images/Logo_shn_RepArg.svg" height="49">
+	                            <h1 class="sr-only"><small>Servicio de Hidrografía Naval</small></h1>
+	                        </a>
+
+
+	                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-2">
+	                            <span class="sr-only">Toggle navigation</span>
+	                            <span class="icon-bar"></span>
+	                            <span class="icon-bar"></span>
+	                            <span class="icon-bar"></span>
+	                        </button>
+                    	</div>
+							
+						
+						<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2"  >
+						<ul class="nav navbar-nav navbar-right" >
+
+
+							<li class="dropdown" >
+							<a href="#" aria-expanded="false" accesskey="2" class="dropdown-toggle" data-toggle="dropdown"> productos y servicios <span class="caret"></span></a>
+
+								<ul class="dropdown-menu submenu" role="menu">
+
+		                                <div>
+		                                                             
+		                                    <div>
+<UL class="sinbullets">
+
+		                                        <li><a href="http://geoportal.shn.gob.ar/#/geoportal" target="_blank">Geoportal</a></li>
+		                                        <li><a href="/ServiciosNauticos.asp">Servicios Náuticos</a></li>
+		                                        <li><a href="/ModelosPronosticos.asp">Modelos y Pronósticos</a></li>
+		                                        <li><a href="/Smara/glacio/sglaciologica.asp">Servicios de Hielo</a></li>
+		                                        <li><a href="/Observatorio/Astronomia.asp">Astronomía</a></li>
+		                                        <li><a href="/Observatorio/LaHora.asp">Hora Oficial y Frecuencia Patrón</a></li>
+
+</UL>		                                       
+		                                  </div>
+		                              
+		                                </div>
+
+
+		                                
+		                                <div>
+
+
+		                                
+		                                <div>
+
+
+		                                
+
+		                                
+		                            </ul>
+
+					</li>
+
+
+							
+					<li class="">
+					<a href="/Institucional/Institucional.asp" aria-expanded="false" class="" data-toggle="" accesskey="3"> institucional </a>
+
+
+					</li>
+
+
+ 							<li class="">
+							<a href="/ID/ID.asp" aria-expanded="false" class="" data-toggle="" accesskey="4"> I + D </a>
+								
+							</li>
+
+							<li class="">
+							 <a href="/DA/DatosAbiertos.asp" aria-expanded="false" class="" data-toggle="" accesskey="5"> Datos Abiertos </a>
+
+							</li>
+
+
+						
+
+							<li class="">
+							 <a href="/contactos/contactos.asp" aria-expanded="false" class="" data-toggle="" accesskey="6"> Contactos </a>
+
+							</li>
+
+
+						
+
+							<li class="">
+							 <a href="/ventas/ventas.asp" aria-expanded="false" class="" data-toggle="" accesskey="7"> ventas </a>
+
+							</li>
+
+
+
+							<li class="">
+
+							<a class="fa fa-download" accesskey="8" title="Descargas" aria-hidden="true" href="/download/download.asp"></a>
+
+							</li>
+
+
+
+
+							<li class="">
+
+							<a class="fa fa-search" accesskey="9" title="Buscador" aria-hidden="true" href="/buscador/tbuscador.asp"></a>
+
+							</li>
+
+
+
+
+
+
+
+							<li class="">
+
+							<a class="fa fa-instagram" aria-hidden="true" href="https://www.instagram.com/shn_argentina/?utm_medium=copy_link" title="Seguinos en Instagram"></a>
+
+							</li>
+
+
+
+
+
+
+
+							
+						</ul>
+							
+						</div>
+						
+
+					</div>
+
+
+				
+			</nav>
+
+
+
+
+
+    <script src="/dist/js/jquery.js"></script>
+    <script src="/dist/js/bootstrap.min.js"></script>
+
+    <script>
+      $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-toggle="popover"]').popover();
+
+      })
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+    </header>
+
+    <main id="main">
+
+      <div class="noimprimir">
+
+        
+
+        <section class="jumbotron bg-primary" style="background-image: url('/dist/images/TRANSPfondo.jpg');">
+
+          <div class="jumbotron_bar">
+            <div class="container">
+              <div class="row">
+                <div class="col-md-12">
+                  <ol class="breadcrumb pull-left">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/ModelosPronosticos.asp">Modelos y Pronósticos</a></li>
+                    <li class="active"><span>Pronóstico Mareológico para el Río de la Plata</span></li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jumbotron_body">
+            <div class="container">
+              <div class="row">
+                <div class="col-xs-12 col-md-8 col-md-offset-2 text-center">
+                  <h1>Pronóstico Mareológico para el Río de la Plata</h1>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="overlay"> </div>
+        </section>
+
+      </div>
+
+      <section>
+        <article class="container content_format">
+          <div class="col-md-8 col-md-offset-2">
+            <div class="row">
+
+              <div class="noimprimir">
+                <div class="section-actions social-share">
+                  <p>Compartir en <br> redes sociales</p>
+
+                    <ul class="list-inline">
+    <li><a href="http://www.facebook.com/sharer/sharer.php?u=http://www.hidro.gov.ar/oceanografia/pronostico.asp" title="Compartir en Facebook"><span class="icono-arg-facebook-f-"></span></a></li>
+    <li><a href="https://twitter.com/share" title="Compartir en Twitter"><span class="icono-arg-twitter-pajaro"></span></a></li>
+ 
+  </ul>
+
+                </div>
+              </div>
+
+              <br>
+              <br>
+
+              <div id="pm-resultado" aria-live="polite">
+                <p class="text-primary">Cargando…</p>
+                <noscript><p class="text-danger">Esta página necesita JavaScript para mostrar el pronóstico mareológico.</p></noscript>
+              </div>
+
+              <div class="noimprimir">
+                <br>
+                <br>
+                <div class="alert alert-info" role="alert"><p class="negrita">Sección Pronóstico Mareológico</p>
+                  Email: pronomarea@hidro.gov.ar<br>
+                  Tel. 4301-0062 / 4301-0064 INTs.: 4046 y 4028
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="noimprimir">
+
+        
+
+
+
+<section class="modulo-contacto">
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-12 col-sm-6">
+          <h2 class="section-title">Contacto</h2>
+          <div>
+            <h3 class="h5">Servicio de Hidrografía Naval</h3>
+
+<ul class="menu nav">
+    <li class="first leaf"> <strong>Dirección:</strong> Av. Montes de Oca 2124</li>
+    <li class="first leaf"> <strong>Código Postal:</strong> C1270ABV</li>
+    <li class="first leaf"> <strong>Teléfono:</strong> (+54 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067</li>
+    <li class="last leaf"> <strong>Correo electrónico: </strong>shn@hidro.gov.ar</li>
+</ul>
+<br>
+            <h3 class="h5">Redes sociales del área</h3>
+ <div class="social-btn">
+	<ul>
+
+
+
+
+	<li>
+		<a href="https://twitter.com/SHN_Argentina" target="blank" title="Seguinos en Twitter"><span class="maschico icono-arg-twitter-pajaro" aria-hidden="true"></span></a>
+			
+	</li>
+												
+
+	<li>
+		<a href="/rss/rss.asp" target="blank" title="Seguinos en RSS">	<span class="fa fa-rss" aria-hidden="true"></span></a>
+
+	</li>
+
+
+	<li>
+		<a href="https://instagram.com/shn_argentina?utm_medium=copy_link" target="blank" title="Seguinos en Instagram"><span class="fa fa-instagram" aria-hidden="true"></span></a>
+		</li>
+
+
+
+
+	<li>
+
+		<a href="https://www.youtube.com/channel/UCTWs-jNTBiGlqgfsAOGl8jQ" target="blank" title="Seguinos en YouTube"><span class="fa fa-youtube-square" aria-hidden="true"></span></a>
+
+	</li>
+
+
+															
+												
+	</ul>
+		</div>
+
+          </div>
+      </div>
+      <div class="col-xs-12 col-sm-6">
+        <div>
+ 
+
+
+<iframe class="ccsiframe" title="Mapa con la ubicación del Servicio de Hidrografía Naval" src="/nautica/mapashn_ArgenMap.asp"></iframe>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</section>
+
+ 
+
+      </div>
+
+    </main>
+
+     <footer class="main-footer">
+
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <span class="text-muted small">© Copyright - Todos los Derechos Reservados - Servicio de Hidrografía Naval</span>&nbsp;|&nbsp;
+
+
+<span class="text-muted small"><a href="/sitio/sitio.asp" accesskey="0">Mapa del Sitio</a></span>&nbsp;|&nbsp;<span class="text-muted small"><a href="/accesibilidad/accesibilidad.asp">Accesibilidad Web</a></span>
+
+
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+    <script>
+    (function () {
+      "use strict";
+
+      // Endpoint público de PronosticoMareologico.Api (ver PronosticoMareologico/app/api/README.md).
+      var API = "https://api.shn.gob.ar/pronostico-mareologico";
+
+      var MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO",
+                   "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+
+      // Textos fijos de cada zona (no vienen de la API), como en la página anterior.
+      var ZONAS = {
+        "rio de la plata interior": {
+          intro: "Corrección a las alturas de la Tablas de Marea para los puertos de La Plata, Buenos Aires, San Fernando e Isla Martín García.",
+          observacionResaltada: true
+        },
+        "rio de la plata exterior": {
+          intro: "Corrección a las alturas de la Tablas de Marea, para la zona del canal Punta Indio.",
+          observacionResaltada: false
+        }
+      };
+
+      var out = document.getElementById("pm-resultado");
+
+      function el(tag, cls, texto) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (texto !== undefined && texto !== null) e.textContent = texto;
+        return e;
+      }
+
+      function add(padre) {
+        for (var i = 1; i < arguments.length; i++) {
+          if (arguments[i]) padre.appendChild(arguments[i]);
+        }
+        return padre;
+      }
+
+      // Las fechas se leen del texto, sin pasar por Date: la API ya las entrega en hora de Buenos Aires.
+      // "2026-10-20" -> "20 DE OCTUBRE DE 2026"
+      function fechaLarga(iso) {
+        var p = iso.substring(0, 10).split("-");
+        return (+p[2]) + " DE " + MESES[+p[1] - 1] + " DE " + p[0];
+      }
+
+      // "2026-10-20T07:00:00-03:00" -> "20/10/2026"
+      function fecha(iso) {
+        var p = iso.substring(0, 10).split("-");
+        return p[2] + "/" + p[1] + "/" + p[0];
+      }
+
+      // "2026-10-20T07:00:00-03:00" -> "07:00"
+      function hora(iso) {
+        return iso.substring(11, 16);
+      }
+
+      function zonaConfig(nombre) {
+        return ZONAS[nombre.toLowerCase()] || { intro: null, observacionResaltada: false };
+      }
+
+      function mensaje(texto, cls) {
+        out.textContent = "";
+        out.appendChild(el("p", cls || "text-primary", texto));
+      }
+
+      function parrafo(texto, resaltado) {
+        var p = el("p");
+        p.appendChild(resaltado ? el("strong", null, texto) : document.createTextNode(texto));
+        return p;
+      }
+
+      function vigencia(p) {
+        var parrafo = el("p");
+        add(parrafo,
+          document.createTextNode("VALIDO DESDE LAS "), el("strong", null, hora(p.desde)),
+          document.createTextNode(" Hs DE " + fecha(p.desde) + " HASTA LAS "), el("strong", null, hora(p.hasta)),
+          document.createTextNode(" Hs DE " + fecha(p.hasta)));
+        return add(el("div"), parrafo);
+      }
+
+      function tabla(zona) {
+        var t = el("table", "table table-striped");
+        t.appendChild(el("caption", null, "Valores corregidos"));
+
+        var encabezado = el("tr");
+        ["LUGAR", "ESTADO", "HORA", "ALTURA (m)", "FECHA"].forEach(function (titulo) {
+          encabezado.appendChild(el("th", null, titulo));
+        });
+
+        var tbody = el("tbody");
+        zona.puertos.forEach(function (puerto) {
+          puerto.valores.forEach(function (v, i) {
+            // El nombre del puerto sólo en su primera fila.
+            tbody.appendChild(add(el("tr"),
+              el("td", null, i === 0 ? puerto.puerto : ""),
+              el("td", null, v.extremo),
+              el("td", null, v.hora),
+              el("td", null, v.altura),
+              el("td", null, v.fecha)));
+          });
+        });
+
+        return add(el("div", "table-responsive"), add(t, add(el("thead"), encabezado), tbody));
+      }
+
+      function seccionZona(zona) {
+        var config = zonaConfig(zona.zona);
+        var frag = document.createDocumentFragment();
+
+        add(frag,
+          el("h3", "text-primary", zona.zona.toUpperCase() + ":"),
+          config.intro ? el("p", null, config.intro) : null,
+          parrafo(zona.correccion, true),
+          zona.observacion ? parrafo(zona.observacion, config.observacionResaltada) : null);
+
+        if (zona.puertos.length) frag.appendChild(tabla(zona));
+
+        return frag;
+      }
+
+      function perspectivas(p) {
+        var zonas = p.zonas.filter(function (z) { return z.perspectiva; });
+        if (!p.fechaPerspectiva || !zonas.length) return null;
+
+        var frag = document.createDocumentFragment();
+        frag.appendChild(el("h3", "text-primary", "PERSPECTIVAS VALIDAS PARA EL DIA " + fechaLarga(p.fechaPerspectiva) + ":"));
+        zonas.forEach(function (z) {
+          add(frag, el("h4", "mayusculas", z.zona), el("p", null, z.perspectiva));
+        });
+        return frag;
+      }
+
+      function mostrar(p) {
+        out.textContent = "";
+
+        add(out,
+          p.tipo === "RECTIFICATIVO" ? el("p", "pm-rectificativo", "RECTIFICATIVO") : null,
+          el("p", null, "FECHA: " + fechaLarga(p.fecha)),
+          vigencia(p));
+
+        p.zonas.forEach(function (z, i) {
+          if (i > 0) out.appendChild(el("p", null, " "));
+          out.appendChild(seccionZona(z));
+        });
+
+        add(out, perspectivas(p));
+      }
+
+      fetch(API + "/ultimo")
+        .then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (p) {
+          if (!p) mensaje("Todavía no hay un pronóstico mareológico publicado.");
+          else mostrar(p);
+        })
+        .catch(function () {
+          mensaje("No se pudo obtener el pronóstico mareológico. Intente nuevamente más tarde.", "text-danger");
+        });
+    })();
+    </script>
+
+  </body>
+</html>
