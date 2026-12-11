@@ -111,7 +111,15 @@ def main():
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     salida = DATA_DIR / f"pronostico_{ts}.json"
     salida.write_text(json.dumps(dato, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Guardado: {salida}")
+    print(f"Guardado: {salida} ({len(dato.get('puertos') or [])} puertos)")
+
+    # 2026-12: la página cambió de formato. Si no se parsea ningún puerto,
+    # guardar el HTML crudo para ver de dónde salen ahora los datos.
+    if not dato.get("puertos"):
+        raw_dir = DATA_DIR / "pronostico_raw"
+        raw_dir.mkdir(exist_ok=True)
+        (raw_dir / f"pronostico_{ts}.html").write_text(resp.text, encoding="utf-8", errors="replace")
+        print(f"SIN PUERTOS: HTML crudo en {raw_dir} (URL final: {resp.url})")
 
     # Mantener también un acumulado (todas las capturas en un solo archivo,
     # útil para leer histórico fácil sin recorrer archivos sueltos)
